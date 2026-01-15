@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>{{ habit.name }}</title>
+</head>
+<body>
+  <h1>習慣：{{ habit.name }}</h1>
+  <p><a href="{{ url_for('index') }}">← 一覧に戻る</a></p>
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <ul>
+        {% for m in messages %}
+          <li>{{ m }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  {% endwith %}
+
+  <h2>今日（{{ today }}）の記録</h2>
+
+  <form method="post" action="{{ url_for('save_log', habit_id=habit.id) }}">
+    <label>
+      <input type="checkbox" name="achieved"
+        {% if today_log and today_log.achieved == 1 %}checked{% endif %}>
+      達成した
+    </label>
+    <br><br>
+
+
+    <label>
+        回数/量（任意）：
+        <input type="number" name="value" step="0.01"
+          value="{{ today_log.value if today_log and today_log.value is not none else '' }}">
+        {% if habit.unit %} {{ habit.unit }} {% endif %}
+    </label>
+    
+
+
+    <label>メモ（任意）</label><br>
+    <textarea name="note" rows="4" cols="50" placeholder="例：朝の電車でやれた">{{ today_log.note if today_log else "" }}</textarea>
+    <br><br>
+
+    <button type="submit">保存</button>
+
+    <label>
+        回数/量（任意）：
+        <input type="number" name="value" step="0.01"
+          value="{{ today_log.value if today_log and today_log.value is not none else '' }}">
+        {% if habit.unit %} {{ habit.unit }} {% endif %}
+      </label>
+      <br><br>
+      
+
+  </form>
+
+
+
+
+
+  <h2>グラフ（直近14件）</h2>
+{% if chart_url %}
+  <img src="{{ chart_url }}" alt="グラフ">
+{% else %}
+  <p>まだ記録がないのでグラフは表示できません。</p>
+{% endif %}
+
+
+
+
+
+  
+
+
+
+
+
+<h2>過去ログ（最新30件）</h2>
+{% if logs %}
+  <table border="1" cellpadding="6">
+    <tr>
+      <th>日付</th>
+      <th>達成</th>
+      <th>回数/量</th>
+      <th>メモ</th>
+      <th>削除</th>
+    </tr>
+
+    {% for l in logs %}
+    <tr>
+      <td>{{ l.log_date }}</td>
+      <td>{{ "達成" if l.achieved == 1 else "未達" }}</td>
+      <td>
+        {% if l.value is not none %}
+          {{ l.value }}{% if habit.unit %} {{ habit.unit }}{% endif %}
+        {% endif %}
+      </td>
+      
+      <td>{{ (l.note or "") | e | replace("\n", "<br>") | safe }}</td>
+
+
+
+
+      <td>
+        <form method="post" action="{{ url_for('delete_log', habit_id=habit.id, log_id=l.id) }}"
+              onsubmit="return confirm('この記録を削除しますか？');">
+          <button type="submit">削除</button>
+        </form>
+      </td>
+      
+
+    </tr>
+    {% endfor %}
+  </table>
+{% else %}
+  <p>まだ記録がありません。</p>
+{% endif %}
+
+</body>
+</html>

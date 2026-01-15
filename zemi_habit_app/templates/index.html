@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>習慣トラッカー</title>
+</head>
+<body>
+
+  {% if session.get("admin") == 1 %}
+  <div style="padding:8px; border:1px solid #333; margin-bottom:10px;">
+    <b>管理者でログイン中</b>：
+    <a href="{{ url_for('admin') }}">管理者ページへ</a>
+  </div>
+{% endif %}
+
+
+  <h1>習慣トラッカー</h1>
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <ul>
+        {% for m in messages %}
+          <li>{{ m }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  {% endwith %}
+
+  <p><a href="{{ url_for('new_habit') }}">＋ 習慣を追加する</a></p>
+
+  <h2>習慣一覧</h2>
+  {% if habits %}
+    <ul>
+      {% for h in habits %}
+      <li>
+        {{ h.name }}
+        - <a href="{{ url_for('habit_page', habit_id=h.id) }}">今日の記録・ログを見る</a>
+      
+        <form method="post" action="{{ url_for('delete_habit', habit_id=h.id) }}"
+              style="display:inline;"
+              onsubmit="return confirm('この習慣を削除しますか？（記録も全て消えます）');">
+          <button type="submit">削除</button>
+        </form>
+      </li>
+      
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>まだ習慣がありません。まず追加してください。</p>
+  {% endif %}
+</body>
+</html>

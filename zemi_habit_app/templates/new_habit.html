@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>習慣追加</title>
+</head>
+<body>
+  <h1>習慣を追加</h1>
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <ul>
+        {% for m in messages %}
+          <li>{{ m }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  {% endwith %}
+
+  <form method="post">
+    <label>習慣名：<input type="text" name="name" placeholder="例：読書" required></label>
+    <br><br>
+    <label>単位（任意）：<input type="text" name="unit" placeholder="例：分 / 回 / km"></label>
+    <br><br>
+    <button type="submit">追加</button>
+  </form>
+  
+
+  <p><a href="{{ url_for('index') }}">← 戻る</a></p>
+</body>
+</html>

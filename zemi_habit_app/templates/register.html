@@ -1,0 +1,11 @@
+<h2>新規登録</h2>
+<p style="color:red;">{{ msg }}</p>
+
+<form method="POST">
+  <div>名前：<input type="text" name="name" required></div>
+  <div>メール：<input type="email" name="email" required></div>
+  <div>パスワード：<input type="password" name="passwd" required></div>
+  <button type="submit">登録</button>
+</form>
+
+<p><a href="{{ url_for('login') }}">ログインへ</a></p>

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login</title>
+  <style>
+    :root{
+      --bg1:#0f172a;
+      --bg2:#111827;
+      --card:#0b1220cc;
+      --text:#e5e7eb;
+      --muted:#9ca3af;
+      --line:#243244;
+      --accent:#60a5fa;
+      --accent2:#a78bfa;
+      --danger:#fb7185;
+      --shadow: 0 20px 60px rgba(0,0,0,.45);
+      --radius: 16px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(900px 600px at 15% 20%, rgba(96,165,250,.25), transparent 60%),
+        radial-gradient(900px 600px at 85% 80%, rgba(167,139,250,.22), transparent 60%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+      padding:24px;
+    }
+    .card{
+      width:min(420px, 100%);
+      background:var(--card);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      backdrop-filter: blur(10px);
+    }
+    .header{
+      padding:22px 22px 10px;
+    }
+    .brand{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      margin-bottom:8px;
+    }
+    .dot{
+      width:12px;height:12px;border-radius:999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 0 22px rgba(96,165,250,.35);
+    }
+    h1{
+      font-size:18px;
+      margin:0;
+      letter-spacing:.2px;
+    }
+    .sub{
+      margin:6px 0 0;
+      color:var(--muted);
+      font-size:12.5px;
+      line-height:1.5;
+    }
+    .body{
+      padding:14px 22px 22px;
+    }
+    .msg{
+      border:1px solid rgba(251,113,133,.35);
+      background: rgba(251,113,133,.10);
+      color:#fecdd3;
+      padding:10px 12px;
+      border-radius:12px;
+      font-size:13px;
+      margin-bottom:14px;
+    }
+    label{
+      display:block;
+      font-size:12px;
+      color:var(--muted);
+      margin:10px 0 6px;
+    }
+    .input{
+      width:100%;
+      padding:12px 12px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(17,24,39,.55);
+      color:var(--text);
+      outline:none;
+    }
+    .input:focus{
+      border-color: rgba(96,165,250,.55);
+      box-shadow: 0 0 0 4px rgba(96,165,250,.12);
+    }
+    .row{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-top:12px;
+      gap:12px;
+    }
+    .btn{
+      width:100%;
+      padding:12px 14px;
+      border:none;
+      border-radius:12px;
+      color:#0b1220;
+      font-weight:700;
+      cursor:pointer;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      transition: transform .06s ease, filter .15s ease;
+    }
+    .btn:hover{filter:brightness(1.03)}
+    .btn:active{transform: translateY(1px)}
+    .link{
+      display:block;
+      text-align:center;
+      margin-top:14px;
+      font-size:13px;
+      color:var(--muted);
+      text-decoration:none;
+    }
+    .link b{color:var(--text)}
+    .footer{
+      padding:14px 22px 18px;
+      border-top:1px solid rgba(255,255,255,.08);
+      color:rgba(229,231,235,.55);
+      font-size:12px;
+      text-align:center;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <div class="header">
+      <div class="brand">
+        <span class="dot"></span>
+        <h1>Habit Tracker</h1>
+      </div>
+      <p class="sub">メールアドレスとパスワードでログインしてください。</p>
+    </div>
+
+    <div class="body">
+      {% if msg %}
+        <div class="msg">{{ msg }}</div>
+      {% endif %}
+
+      <form method="post" action="{{ url_for('login') }}">
+        <label for="email">メールアドレス</label>
+        <input class="input" id="email" name="email" type="email" autocomplete="email" required />
+
+        <label for="passwd">パスワード</label>
+        <input class="input" id="passwd" name="passwd" type="password" autocomplete="current-password" required />
+
+        <div class="row">
+          <button class="btn" type="submit">ログイン</button>
+        </div>
+      </form>
+
+      <a class="link" href="{{ url_for('register') }}">アカウントを作成する → <b>新規登録</b></a>
+    </div>
+
+    <div class="footer">local dev · Flask</div>
+  </div>
+</body>
+</html>
